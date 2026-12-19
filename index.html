@@ -463,6 +463,12 @@ alert('Impossibile salvare i dati.');
 renderDogs();
 
 </script>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const kynoidDB = window.supabase.createClient(
+  'https://jtkftrqoqrovhgcnnrdq.supabase.co',
+  'sb_publishable_F3mJP09LULTyNhNwWcwZgw_1Ayj-wrX'
+);
+</script>
 </body>
 </html>
