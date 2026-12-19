@@ -3,6 +3,137 @@
 <html lang="it">
 <head>
   <style>
+:root {
+  --accent: #00baff;
+  --background: #060b14;
+  --panel: #101c2c;
+}
+
+body {
+  background: radial-gradient(
+    ellipse at top,
+    #10243b 0%,
+    #060b14 55%
+  ) !important;
+  font-family: -apple-system,
+    BlinkMacSystemFont, sans-serif !important;
+  color: #f5f8ff !important;
+}
+
+header {
+  background: rgba(6,11,20,.94) !important;
+  padding: 14px 20px !important;
+  border-bottom: 1px solid #20354a !important;
+}
+
+header .logo::after {
+  color: #38bdf8 !important;
+  letter-spacing: 2px !important;
+}
+
+header small {
+  color: #94a3b8 !important;
+}
+
+header > :nth-child(2):last-child {
+  display: none !important;
+}
+
+main {
+  padding: 20px !important;
+  padding-bottom: 120px !important;
+}
+
+h1 {
+  font-size: 29px !important;
+  letter-spacing: -1px !important;
+  line-height: 1.15 !important;
+}
+
+h2 {
+  letter-spacing: -.5px !important;
+}
+
+.card, .hero {
+  background: linear-gradient(
+    145deg, #14253a, #0d1624
+  ) !important;
+  border: 1px solid #233b53 !important;
+  border-radius: 22px !important;
+  box-shadow: 0 8px 25px
+    rgba(0,0,0,.18) !important;
+  padding: 20px !important;
+  animation: kynoidEnter .35s ease;
+}
+
+.hero {
+  border-color: #235d82 !important;
+  background: linear-gradient(
+    135deg, #103452, #101a2b
+  ) !important;
+}
+
+button {
+  background: linear-gradient(
+    135deg, #00baff, #0084ff
+  ) !important;
+  color: #ffffff !important;
+  border-radius: 14px !important;
+  font-weight: 700 !important;
+  min-height: 48px;
+  transition: transform .18s ease;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+input, select, textarea {
+  background: #0a1321 !important;
+  color: white !important;
+  border: 1px solid #29415b !important;
+  border-radius: 12px !important;
+  font-size: 16px !important;
+}
+
+input:focus, select:focus,
+textarea:focus {
+  outline: 2px solid #00baff;
+}
+
+nav {
+  background: rgba(10,19,33,.96) !important;
+  backdrop-filter: blur(20px);
+  border-top: 1px solid #253b52 !important;
+}
+
+nav button {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+nav .active {
+  color: #00baff !important;
+}
+
+@keyframes kynoidEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .hero {
+    animation: none;
+  }
+}
+</style>
+  <style>
 header {
   padding: 14px 20px !important;
   display: flex !important;
