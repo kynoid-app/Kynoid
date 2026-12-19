@@ -1,63 +1,283 @@
+
 <!DOCTYPE html>
-
 <html lang="it">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080f1c">
 <title>KYNOID</title>
-
 <style>
-
-body {
-
-  background: #080f1c;
-
-  color: white;
-
-  font-family: Arial, sans-serif;
-
-  text-align: center;
-
-  padding: 60px 20px;
-
-}
-
-h1 {
-
-  font-size: 48px;
-
-  letter-spacing: 8px;
-
-  color: #00e5c4;
-
-}
-ee
-p {
-
-  color: #94a3b8;
-
-  line-height: 1.6;
-
-}
-
+*{box-sizing:border-box}
+body{margin:0;background:#080f1c;color:white;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header{padding:24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #203044}
+.logo{font-size:28px;font-weight:900;letter-spacing:4px;color:#00d9bd}
+small,p{color:#9baec3;line-height:1.6}
+main{max-width:650px;margin:auto;padding:22px 20px 120px}
+h1{font-size:30px}
+h2{font-size:21px}
+.hero{background:linear-gradient(135deg,#123a42,#111d30);border:1px solid #245459;border-radius:24px;padding:24px;margin:20px 0}
+.card{background:#111d2e;border:1px solid #223247;border-radius:20px;padding:20px;margin:14px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid .card{margin:0;cursor:pointer}
+.symbol{font-size:30px}
+button{border:0;border-radius:12px;background:#00d9bd;color:#08151d;font-weight:800;font-size:15px;padding:15px;width:100%;cursor:pointer;margin-top:10px}
+.secondary{background:#223247;color:white}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0d1726;border-top:1px solid #223247;display:flex;justify-content:space-around;padding:12px 4px calc(12px + env(safe-area-inset-bottom))}
+nav button{background:none;color:#91a5bd;width:auto;padding:4px;margin:0;font-size:11px}
+nav span{display:block;font-size:23px;margin-bottom:5px}
+nav button.active{color:#00d9bd}
+.page{display:none}
+.page.active{display:block}
+input,select{width:100%;padding:14px;border:1px solid #33465e;border-radius:12px;background:#080f1c;color:white;font-size:16px;margin:7px 0 15px}
+label{color:#b4c5d6;font-size:14px}
+.price{font-size:32px;font-weight:800;color:#00d9bd}
+.pill{display:inline-block;border:1px solid #00d9bd;color:#00d9bd;padding:6px 12px;border-radius:30px;font-size:11px}
+.feature{padding:8px 0;color:#d4dfeb}
 </style>
-
 </head>
-
 <body>
 
-<h1>KYNOID</h1>
+<header>
+<div>
+<div class="logo">KYNOID</div>
+<small>Digital Canine Identity</small>
+</div>
+<div class="pill">BETA</div>
+</header>
 
-<p>Digital Canine Identity</p>
+<main>
 
-<p>Il futuro dell'identità digitale del cane.</p>
+<section id="home" class="page active">
+<small>IL MONDO CINOFILO DIGITALE</small>
+<h1>Benvenuto in KYNOID</h1>
+<p>Il futuro dell'identità digitale del tuo cane.</p>
 
-<p>Piattaforma in sviluppo</p>
+<div class="hero">
+<div class="pill">DIGITAL DOG ID</div>
+<h2>Un cane. Una identità.</h2>
+<p>Documenti, attività sportive e sicurezza in un'unica piattaforma.</p>
+<button onclick="go('dogs')">Registra il tuo cane</button>
+</div>
+
+<h2>Esplora KYNOID</h2>
+
+<div class="grid">
+<div class="card" onclick="go('dogs')">
+<div class="symbol">🐾</div>
+<h3>I miei cani</h3>
+<small>Identità digitale</small>
+</div>
+
+<div class="card" onclick="go('gps')">
+<div class="symbol">📍</div>
+<h3>GPS</h3>
+<small>Localizzazione</small>
+</div>
+
+<div class="card" onclick="go('sport')">
+<div class="symbol">🏆</div>
+<h3>Sport</h3>
+<small>Brevetti e risultati</small>
+</div>
+
+<div class="card" onclick="go('plans')">
+<div class="symbol">💎</div>
+<h3>Premium</h3>
+<small>Scopri i vantaggi</small>
+</div>
+</div>
+</section>
+
+<section id="dogs" class="page">
+<h1>I miei cani</h1>
+<p>Gestisci le identità digitali dei tuoi cani.</p>
+<div id="dogList"></div>
+
+<div class="card">
+<h2>Nuovo cane</h2>
+<form id="dogForm">
+
+<label>Nome del cane</label>
+<input id="dogName" required placeholder="Es. Rocky">
+
+<label>Razza</label>
+<input id="breed" required placeholder="Es. Border Collie">
+
+<label>Data di nascita</label>
+<input id="birth" type="date">
+
+<label>Microchip (facoltativo)</label>
+<input id="chip" inputmode="numeric" pattern="[0-9]{15}" placeholder="15 cifre">
+
+<button type="submit">Crea identità digitale</button>
+</form>
+<small>Versione demo. Inserire solo dati di prova.</small>
+</div>
+</section>
+
+<section id="gps" class="page">
+<h1>GPS & Sicurezza</h1>
+<div class="card">
+<div class="symbol">📍</div>
+<h2>Localizzazione del cane</h2>
+<p>Nessun dispositivo GPS associato.</p>
+<p>Il tracciamento richiederà un dispositivo compatibile.</p>
+<div class="pill">IN SVILUPPO</div>
+</div>
+<button onclick="go('plans')">Scopri Premium</button>
+</section>
+
+<section id="sport" class="page">
+<h1>Libretto sportivo</h1>
+<div class="card">
+<div class="symbol">🏆</div>
+<h2>Brevetti e qualifiche</h2>
+<p>Brevetti convalidati, competizioni e risultati sportivi.</p>
+<div class="pill">IN SVILUPPO</div>
+</div>
+</section>
+
+<section id="profile" class="page">
+<h1>Profilo</h1>
+
+<div class="card">
+<h2>Il tuo account</h2>
+<p>Accesso dimostrativo</p>
+<label>Tipologia utente</label>
+<select>
+<option>Proprietario</option>
+<option>Centro cinofilo</option>
+</select>
+<small>Autenticazione non ancora attiva.</small>
+</div>
+
+<div class="card">
+<h2>Abbonamento</h2>
+<div class="pill">FREE - DEMO</div>
+<button onclick="go('plans')">Gestisci abbonamento</button>
+</div>
+</section>
+
+<section id="plans" class="page">
+<h1>Abbonamenti</h1>
+<p>Scegli il tuo piano KYNOID.</p>
+
+<div class="card">
+<h2>KYNOID Free</h2>
+<div class="price">Gratis</div>
+<div class="feature">✓ Identità digitale base</div>
+<div class="feature">✓ Registrazione di un cane</div>
+<div class="feature">✓ QR Code previsto</div>
+<button class="secondary" onclick="go('dogs')">Prova la demo</button>
+</div>
+
+<div class="card" style="border-color:#00d9bd">
+<div class="pill">PREMIUM</div>
+<h2>KYNOID Premium</h2>
+<div class="price">4,99 € <small>/mese</small></div>
+<div class="feature">✓ Gestione di più cani</div>
+<div class="feature">✓ Libretto sanitario digitale</div>
+<div class="feature">✓ Libretto sportivo</div>
+<div class="feature">✓ Funzionalità GPS compatibili</div>
+<div class="feature">✓ Notifiche e promemoria</div>
+<button onclick="payment()">Attiva Premium</button>
+</div>
+
+<div class="card">
+<h2>KYNOID Professional</h2>
+<div class="price">19,90 € <small>/mese</small></div>
+<div class="feature">✓ Dashboard centro cinofilo</div>
+<div class="feature">✓ Gestione clienti e cani</div>
+<div class="feature">✓ Gestione attività sportive</div>
+<div class="feature">✓ Statistiche professionali</div>
+<button onclick="payment()">Attiva Professional</button>
+</div>
+
+<small>Prezzi indicativi. Pagamenti non ancora attivi. Funzionalità previste per il lancio.</small>
+</section>
+
+</main>
+
+<nav>
+<button class="active" data-page="home" onclick="go('home')"><span>⌂</span>Home</button>
+<button data-page="dogs" onclick="go('dogs')"><span>🐾</span>Cani</button>
+<button data-page="gps" onclick="go('gps')"><span>📍</span>GPS</button>
+<button data-page="sport" onclick="go('sport')"><span>🏆</span>Sport</button>
+<button data-page="profile" onclick="go('profile')"><span>👤</span>Profilo</button>
+</nav>
+
+<script>
+
+function go(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+window.scrollTo(0,0);
+}
+
+function payment(){
+alert('Pagamenti Stripe in fase di integrazione. Nessun addebito effettuato.');
+}
+
+let dogs=[];
+
+try{
+dogs=JSON.parse(localStorage.getItem('kynoidDogs')||'[]');
+if(!Array.isArray(dogs)) dogs=[];
+}catch(e){dogs=[];}
+
+function renderDogs(){
+const list=document.getElementById('dogList');
+list.replaceChildren();
+
+dogs.forEach(d=>{
+const card=document.createElement('div');
+card.className='card';
+
+const name=document.createElement('h2');
+name.textContent='🐾 '+d.name;
+
+const breed=document.createElement('p');
+breed.textContent=d.breed;
+
+const id=document.createElement('small');
+id.textContent='KYNOID ID: '+d.id;
+
+const birth=document.createElement('p');
+birth.textContent='Nascita: '+(d.birth||'Non indicata');
+
+card.append(name,breed,id,birth);
+list.append(card);
+});
+}
+
+document.getElementById('dogForm').addEventListener('submit',function(e){
+e.preventDefault();
+
+const dog={
+id:crypto.randomUUID(),
+name:document.getElementById('dogName').value.trim(),
+breed:document.getElementById('breed').value.trim(),
+birth:document.getElementById('birth').value,
+chip:document.getElementById('chip').value
+};
+
+if(!dog.name||!dog.breed)return;
+
+try{
+localStorage.setItem('kynoidDogs',JSON.stringify([...dogs,dog]));
+dogs.push(dog);
+renderDogs();
+this.reset();
+alert('Identità digitale dimostrativa creata!');
+}catch(e){
+alert('Impossibile salvare i dati.');
+}
+});
+
+renderDogs();
+
+</script>
 
 </body>
-
 </html>
