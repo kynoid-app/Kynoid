@@ -2,232 +2,51 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <style>
-:root {
-  --accent: #00baff;
-  --background: #060b14;
-  --panel: #101c2c;
-}
-
-body {
-  background: radial-gradient(
-    ellipse at top,
-    #10243b 0%,
-    #060b14 55%
-  ) !important;
-  font-family: -apple-system,
-    BlinkMacSystemFont, sans-serif !important;
-  color: #f5f8ff !important;
-}
-
-header {
-  background: rgba(6,11,20,.94) !important;
-  padding: 14px 20px !important;
-  border-bottom: 1px solid #20354a !important;
-}
-
-header .logo::after {
-  color: #38bdf8 !important;
-  letter-spacing: 2px !important;
-}
-
-header small {
-  color: #94a3b8 !important;
-}
-
-header > :nth-child(2):last-child {
-  display: none !important;
-}
-
-main {
-  padding: 20px !important;
-  padding-bottom: 120px !important;
-}
-
-h1 {
-  font-size: 29px !important;
-  letter-spacing: -1px !important;
-  line-height: 1.15 !important;
-}
-
-h2 {
-  letter-spacing: -.5px !important;
-}
-
-.card, .hero {
-  background: linear-gradient(
-    145deg, #14253a, #0d1624
-  ) !important;
-  border: 1px solid #233b53 !important;
-  border-radius: 22px !important;
-  box-shadow: 0 8px 25px
-    rgba(0,0,0,.18) !important;
-  padding: 20px !important;
-  animation: kynoidEnter .35s ease;
-}
-
-.hero {
-  border-color: #235d82 !important;
-  background: linear-gradient(
-    135deg, #103452, #101a2b
-  ) !important;
-}
-
-button {
-  background: linear-gradient(
-    135deg, #00baff, #0084ff
-  ) !important;
-  color: #ffffff !important;
-  border-radius: 14px !important;
-  font-weight: 700 !important;
-  min-height: 48px;
-  transition: transform .18s ease;
-}
-
-button:active {
-  transform: scale(.97);
-}
-
-input, select, textarea {
-  background: #0a1321 !important;
-  color: white !important;
-  border: 1px solid #29415b !important;
-  border-radius: 12px !important;
-  font-size: 16px !important;
-}
-
-input:focus, select:focus,
-textarea:focus {
-  outline: 2px solid #00baff;
-}
-
-nav {
-  background: rgba(10,19,33,.96) !important;
-  backdrop-filter: blur(20px);
-  border-top: 1px solid #253b52 !important;
-}
-
-nav button {
-  background: transparent !important;
-  box-shadow: none !important;
-}
-
-nav .active {
-  color: #00baff !important;
-}
-
-@keyframes kynoidEnter {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card, .hero {
-    animation: none;
-  }
-}
-</style>
-  <style>
-header {
-  padding: 14px 20px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  gap: 12px !important;
-}
-
-header .logo {
-  width: 58px !important;
-  height: 58px !important;
-  border-radius: 50% !important;
-  flex-shrink: 0;
-  position: relative;
-}
-
-header .logo::after {
-  content: "KYNOID";
-  position: absolute;
-  left: 72px;
-  top: 5px;
-  font-size: 24px;
-  font-weight: 800;
-  color: #00baff;
-  letter-spacing: 1px;
-}
-
-header small {
-  display: block;
-  margin-left: 72px;
-  margin-top: -24px;
-  font-size: 11px !important;
-  white-space: nowrap;
-}
-
-header .badge {
-  display: none !important;
-}
-</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080f1c">
+<meta name="theme-color" content="#060b14">
 <title>KYNOID</title>
-  
 <link rel="icon" href="logo-kynoid.jpg">
 <link rel="apple-touch-icon" href="logo-kynoid.jpg">
 <style>
-header .logo {
-  font-size: 0 !important;
-  display: block;
-  width: 85px;
-  height: 85px;
-  background: url('logo-kynoid.jpg') center/cover no-repeat;
-  border-radius: 50%;
-}
-</style>
-
-<style>
 *{box-sizing:border-box}
-body{margin:0;background:#080f1c;color:white;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}
-header{padding:24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #203044}
-.logo{font-size:28px;font-weight:900;letter-spacing:4px;color:#00d9bd}
+body{margin:0;background:radial-gradient(ellipse at top,#10243b,#060b14 55%);color:#f5f8ff;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;gap:14px;padding:14px 20px;background:#060b14;border-bottom:1px solid #20354a}
+header img{width:58px;height:58px;border-radius:50%}
+header strong{display:block;color:#38bdf8;font-size:24px;letter-spacing:2px}
 small,p{color:#9baec3;line-height:1.6}
-main{max-width:650px;margin:auto;padding:22px 20px 120px}
-h1{font-size:30px}
+main{max-width:650px;margin:auto;padding:20px 20px 120px}
+h1{font-size:29px;letter-spacing:-1px}
 h2{font-size:21px}
-.hero{background:linear-gradient(135deg,#123a42,#111d30);border:1px solid #245459;border-radius:24px;padding:24px;margin:20px 0}
-.card{background:#111d2e;border:1px solid #223247;border-radius:20px;padding:20px;margin:14px 0}
+.card,.hero{background:linear-gradient(145deg,#14253a,#0d1624);border:1px solid #233b53;border-radius:22px;padding:20px;margin:14px 0}
+.hero{background:linear-gradient(135deg,#103452,#101a2b);border-color:#235d82}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .grid .card{margin:0;cursor:pointer}
 .symbol{font-size:30px}
-button{border:0;border-radius:12px;background:#00d9bd;color:#08151d;font-weight:800;font-size:15px;padding:15px;width:100%;cursor:pointer;margin-top:10px}
-.secondary{background:#223247;color:white}
-nav{position:fixed;bottom:0;left:0;right:0;background:#0d1726;border-top:1px solid #223247;display:flex;justify-content:space-around;padding:12px 4px calc(12px + env(safe-area-inset-bottom))}
-nav button{background:none;color:#91a5bd;width:auto;padding:4px;margin:0;font-size:11px}
+button{border:0;border-radius:14px;background:linear-gradient(135deg,#00baff,#0084ff);color:white;font-weight:700;font-size:15px;padding:15px;width:100%;margin-top:10px;min-height:48px;cursor:pointer}
+button:disabled{opacity:.5}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0a1321;border-top:1px solid #253b52;display:flex;justify-content:space-around;padding:12px 4px calc(12px + env(safe-area-inset-bottom))}
+nav button{background:none;width:auto;padding:4px;margin:0;font-size:11px}
 nav span{display:block;font-size:23px;margin-bottom:5px}
-nav button.active{color:#00d9bd}
+nav button.active{color:#00baff}
 .page{display:none}
 .page.active{display:block}
-input,select{width:100%;padding:14px;border:1px solid #33465e;border-radius:12px;background:#080f1c;color:white;font-size:16px;margin:7px 0 15px}
+input,select{width:100%;padding:14px;border:1px solid #29415b;border-radius:12px;background:#0a1321;color:white;font-size:16px;margin:7px 0 15px}
 label{color:#b4c5d6;font-size:14px}
 .price{font-size:32px;font-weight:800;color:#00d9bd}
 .pill{display:inline-block;border:1px solid #00d9bd;color:#00d9bd;padding:6px 12px;border-radius:30px;font-size:11px}
 .feature{padding:8px 0;color:#d4dfeb}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 
 <header>
+<img src="logo-kynoid.jpg" alt="Logo KYNOID">
 <div>
-<div class="logo">KYNOID</div>
+<strong>KYNOID</strong>
 <small>Digital Canine Identity</small>
 </div>
-<div class="pill">BETA</div>
 </header>
 
 <main>
@@ -276,32 +95,42 @@ label{color:#b4c5d6;font-size:14px}
 <section id="dogs" class="page">
 <h1>I miei cani</h1>
 <p>Gestisci le identità digitali dei tuoi cani.</p>
+
+<div id="dogGate" class="card">
+<p>Accedi per gestire i tuoi cani.</p>
+<button onclick="go('profile')">Accedi</button>
+</div>
+
+<p id="dogMessage" role="status"></p>
 <div id="dogList"></div>
 
-<div class="card">
+<div id="dogEditor" class="card" hidden>
 <h2>Nuovo cane</h2>
+
 <form id="dogForm">
 
-<label>Nome del cane</label>
+<label for="dogName">Nome del cane</label>
 <input id="dogName" required placeholder="Es. Rocky">
 
-<label>Razza</label>
+<label for="breed">Razza</label>
 <input id="breed" required placeholder="Es. Border Collie">
 
-<label>Data di nascita</label>
+<label for="birth">Data di nascita</label>
 <input id="birth" type="date">
 
-<label>Microchip (facoltativo)</label>
+<label for="chip">Microchip (facoltativo)</label>
 <input id="chip" inputmode="numeric" pattern="[0-9]{15}" placeholder="15 cifre">
 
 <button type="submit">Crea identità digitale</button>
 </form>
-<small>Versione demo. Inserire solo dati di prova.</small>
+
+<small>Beta: inserire solo dati di prova.</small>
 </div>
 </section>
 
 <section id="gps" class="page">
-<h1>GPS & Sicurezza</h1>
+<h1>GPS &amp; Sicurezza</h1>
+
 <div class="card">
 <div class="symbol">📍</div>
 <h2>Localizzazione del cane</h2>
@@ -309,11 +138,13 @@ label{color:#b4c5d6;font-size:14px}
 <p>Il tracciamento richiederà un dispositivo compatibile.</p>
 <div class="pill">IN SVILUPPO</div>
 </div>
+
 <button onclick="go('plans')">Scopri Premium</button>
 </section>
 
 <section id="sport" class="page">
 <h1>Libretto sportivo</h1>
+
 <div class="card">
 <div class="symbol">🏆</div>
 <h2>Brevetti e qualifiche</h2>
@@ -326,14 +157,21 @@ label{color:#b4c5d6;font-size:14px}
 <h1>Profilo</h1>
 
 <div class="card">
-<h2>Il tuo account</h2>
-<p>Accesso dimostrativo</p>
-<label>Tipologia utente</label>
-<select>
-<option>Proprietario</option>
-<option>Centro cinofilo</option>
-</select>
-<small>Autenticazione non ancora attiva.</small>
+<h2>Account KYNOID</h2>
+
+<form id="kynoid-login">
+<input id="auth-email" type="email" placeholder="Indirizzo email" autocomplete="email" required>
+<input id="auth-password" type="password" placeholder="Password" minlength="8" required>
+
+<button type="submit">Accedi</button>
+<button type="button" id="auth-register">Registrati</button>
+</form>
+
+<p id="accountEmail"></p>
+<button id="auth-logout" hidden>Esci</button>
+<p id="auth-message" role="status"></p>
+
+<small>Account proprietario; gestione centri in sviluppo.</small>
 </div>
 
 <div class="card">
@@ -351,12 +189,12 @@ label{color:#b4c5d6;font-size:14px}
 <h2>KYNOID Free</h2>
 <div class="price">Gratis</div>
 <div class="feature">✓ Identità digitale base</div>
-<div class="feature">✓ Registrazione di un cane</div>
+<div class="feature">✓ Registrazione di un cane prevista</div>
 <div class="feature">✓ QR Code previsto</div>
-<button class="secondary" onclick="go('dogs')">Prova la demo</button>
+<button onclick="go('dogs')">Prova la beta</button>
 </div>
 
-<div class="card" style="border-color:#00d9bd">
+<div class="card">
 <div class="pill">PREMIUM</div>
 <h2>KYNOID Premium</h2>
 <div class="price">4,99 € <small>/mese</small></div>
@@ -378,7 +216,7 @@ label{color:#b4c5d6;font-size:14px}
 <button onclick="payment()">Attiva Professional</button>
 </div>
 
-<small>Prezzi indicativi. Pagamenti non ancora attivi. Funzionalità previste per il lancio.</small>
+<small>Prezzi indicativi. Pagamenti non attivi. Funzionalità previste per il lancio.</small>
 </section>
 
 </main>
@@ -391,12 +229,19 @@ label{color:#b4c5d6;font-size:14px}
 <button data-page="profile" onclick="go('profile')"><span>👤</span>Profilo</button>
 </nav>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 
+const $ = id => document.getElementById(id);
+
 function go(id){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+document.querySelectorAll('.page').forEach(p =>
+p.classList.toggle('active',p.id===id));
+
+document.querySelectorAll('nav button').forEach(b =>
+b.classList.toggle('active',b.dataset.page===id));
+
 window.scrollTo(0,0);
 }
 
@@ -404,143 +249,226 @@ function payment(){
 alert('Pagamenti Stripe in fase di integrazione. Nessun addebito effettuato.');
 }
 
-let dogs=[];
+const db = window.supabase?.createClient(
+'https://jtkftrqoqrovhgcnnrdq.supabase.co',
+'sb_publishable_F3mJP09LULTyNhNwWcwZgw_1Ayj-wrX'
+);
+
+let user = null;
+let revision = 0;
+
+const msg = $('dogMessage');
+const form = $('kynoid-login');
+const authMsg = $('auth-message');
+
+async function loadDogs(){
+
+const v = ++revision;
+$('dogList').replaceChildren();
+
+if(!user)return;
+
+msg.textContent = 'Caricamento…';
 
 try{
-dogs=JSON.parse(localStorage.getItem('kynoidDogs')||'[]');
-if(!Array.isArray(dogs)) dogs=[];
-}catch(e){dogs=[];}
 
-function renderDogs(){
-const list=document.getElementById('dogList');
-list.replaceChildren();
+const {data,error} = await db
+.from('dogs')
+.select('id,dog_code,name,breed,date_of_birth')
+.eq('owner_user_id',user.id)
+.order('created_at',{ascending:false});
 
-dogs.forEach(d=>{
-const card=document.createElement('div');
-card.className='card';
+if(v!==revision)return;
+if(error)throw error;
 
-const name=document.createElement('h2');
-name.textContent='🐾 '+d.name;
+msg.textContent = data.length
+? ''
+: 'Non hai ancora registrato cani.';
 
-const breed=document.createElement('p');
-breed.textContent=d.breed;
+for(const d of data){
 
-const id=document.createElement('small');
-id.textContent='KYNOID ID: '+d.id;
+const card = document.createElement('div');
+card.className = 'card';
 
-const birth=document.createElement('p');
-birth.textContent='Nascita: '+(d.birth||'Non indicata');
+for(const [tag,value] of [
+['h2','🐾 '+d.name],
+['p',d.breed],
+['small','KYNOID ID: '+(d.dog_code||d.id)],
+['p','Nascita: '+(d.date_of_birth||'Non indicata')]
+]){
 
-card.append(name,breed,id,birth);
-list.append(card);
-});
+const el = document.createElement(tag);
+el.textContent = value;
+card.append(el);
+
 }
 
-document.getElementById('dogForm').addEventListener('submit',function(e){
+$('dogList').append(card);
+
+}
+
+}catch(e){
+
+if(v===revision)
+msg.textContent = 'Errore caricamento: '+e.message;
+
+}
+
+}
+
+function sessionChanged(session){
+
+user = session?.user || null;
+revision++;
+
+form.hidden = !!user;
+$('auth-logout').hidden = !user;
+$('accountEmail').textContent = user?.email || '';
+
+$('dogGate').hidden = !!user;
+$('dogEditor').hidden = !user;
+
+$('dogList').replaceChildren();
+msg.textContent = '';
+
+if(user)loadDogs();
+
+}
+
+async function authenticate(register){
+
+if(!form.reportValidity())return;
+
+const buttons = form.querySelectorAll('button');
+
+buttons.forEach(b => b.disabled = true);
+
+try{
+
+if(!db)throw Error('Connessione non disponibile');
+
+const credentials = {
+email:$('auth-email').value.trim(),
+password:$('auth-password').value
+};
+
+const {data,error} = register
+
+? await db.auth.signUp({
+...credentials,
+options:{
+emailRedirectTo:'https://kynoid.vercel.app/'
+}
+})
+
+: await db.auth.signInWithPassword(credentials);
+
+if(error)throw error;
+
+authMsg.textContent = data.session
+? 'Accesso effettuato!'
+: 'Controlla la tua email per confermare la registrazione.';
+
+form.reset();
+
+}catch(e){
+
+authMsg.textContent = e.message;
+
+}finally{
+
+buttons.forEach(b => b.disabled = false);
+
+}
+
+}
+
+form.onsubmit = e => {
+e.preventDefault();
+authenticate(false);
+};
+
+$('auth-register').onclick = () => authenticate(true);
+
+$('auth-logout').onclick = async () => {
+
+const {error} = await db.auth.signOut();
+
+authMsg.textContent = error
+? error.message
+: 'Disconnessione effettuata.';
+
+};
+
+$('dogForm').onsubmit = async e => {
+
 e.preventDefault();
 
-const dog={
-id:crypto.randomUUID(),
-name:document.getElementById('dogName').value.trim(),
-breed:document.getElementById('breed').value.trim(),
-birth:document.getElementById('birth').value,
-chip:document.getElementById('chip').value
-};
+if(!user)return;
 
-if(!dog.name||!dog.breed)return;
+const owner = user.id;
+const button = e.currentTarget.querySelector('button');
+
+const name = $('dogName').value.trim();
+const breed = $('breed').value.trim();
+
+if(!name || !breed)return;
+
+button.disabled = true;
+
+msg.textContent = 'Salvataggio…';
 
 try{
-localStorage.setItem('kynoidDogs',JSON.stringify([...dogs,dog]));
-dogs.push(dog);
-renderDogs();
-this.reset();
-alert('Identità digitale dimostrativa creata!');
+
+const {error} = await db.from('dogs').insert({
+
+dog_code:'KYN-'+crypto.randomUUID(),
+name,
+breed,
+date_of_birth:$('birth').value || null,
+microchip:$('chip').value || null,
+owner_user_id:owner,
+registered_by_center_id:null
+
+});
+
+if(error)throw error;
+
+if(user?.id!==owner)return;
+
+$('dogForm').reset();
+
+await loadDogs();
+
+alert('Identità digitale salvata nel database.');
+
 }catch(e){
-alert('Impossibile salvare i dati.');
-}
-});
 
-renderDogs();
+if(user?.id===owner)
+msg.textContent = 'Errore salvataggio: '+e.message;
 
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const kynoidDB = window.supabase.createClient(
-  'https://jtkftrqoqrovhgcnnrdq.supabase.co',
-  'sb_publishable_F3mJP09LULTyNhNwWcwZgw_1Ayj-wrX'
-);
-</script>
-<
-  
-<section id="kynoid-auth" style="padding:20px;max-width:480px;margin:20px auto 110px">
-  <h2>Account KYNOID</h2>
+}finally{
 
-  <form id="kynoid-login">
-    <input id="auth-email" type="email"
-      placeholder="Indirizzo email" required>
+button.disabled = false;
 
-    <input id="auth-password" type="password"
-      placeholder="Password" minlength="8" required>
-
-    <button type="submit">Accedi</button>
-
-    <button type="button" id="auth-register">
-      Registrati
-    </button>
-  </form>
-
-  <button id="auth-logout" hidden>Esci</button>
-  <p id="auth-message" role="status"></p>
-</section>
-
-<script>
-const authForm = document.getElementById('kynoid-login');
-const authMessage = document.getElementById('auth-message');
-const logoutButton = document.getElementById('auth-logout');
-
-async function kynoidAuth(register) {
-  if (!authForm.reportValidity()) return;
-
-  const credentials = {
-    email: document.getElementById('auth-email').value.trim(),
-    password: document.getElementById('auth-password').value
-  };
-
-  try {
-    const { data, error } = register
-      ? await kynoidDB.auth.signUp(credentials)
-      : await kynoidDB.auth.signInWithPassword(credentials);
-
-    if (error) throw error;
-
-    authMessage.textContent = data.session
-      ? 'Accesso effettuato!'
-      : 'Controlla la tua email per confermare la registrazione.';
-
-    authForm.reset();
-  } catch (error) {
-    authMessage.textContent = error.message;
-  }
 }
 
-authForm.addEventListener('submit', function(e) {
-  e.preventDefault();
-  kynoidAuth(false);
-});
-
-document.getElementById('auth-register').onclick = () => kynoidAuth(true);
-
-logoutButton.onclick = async () => {
-  const { error } = await kynoidDB.auth.signOut();
-  authMessage.textContent = error
-    ? error.message
-    : 'Disconnessione effettuata.';
 };
 
-kynoidDB.auth.onAuthStateChange((event, session) => {
-  authForm.hidden = !!session;
-  logoutButton.hidden = !session;
+if(db){
+
+db.auth.onAuthStateChange((_event,session) => {
+
+setTimeout(() => sessionChanged(session),0);
+
 });
+
+}else{
+
+authMsg.textContent = 'Impossibile caricare Supabase. Ricarica la pagina.';
+
+}
+
 </script>
-/body>
+</body>
 </html>
