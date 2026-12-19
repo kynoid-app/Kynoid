@@ -470,5 +470,77 @@ const kynoidDB = window.supabase.createClient(
   'sb_publishable_F3mJP09LULTyNhNwWcwZgw_1Ayj-wrX'
 );
 </script>
-</body>
+<
+  
+<section id="kynoid-auth" style="padding:20px;max-width:480px;margin:20px auto 110px">
+  <h2>Account KYNOID</h2>
+
+  <form id="kynoid-login">
+    <input id="auth-email" type="email"
+      placeholder="Indirizzo email" required>
+
+    <input id="auth-password" type="password"
+      placeholder="Password" minlength="8" required>
+
+    <button type="submit">Accedi</button>
+
+    <button type="button" id="auth-register">
+      Registrati
+    </button>
+  </form>
+
+  <button id="auth-logout" hidden>Esci</button>
+  <p id="auth-message" role="status"></p>
+</section>
+
+<script>
+const authForm = document.getElementById('kynoid-login');
+const authMessage = document.getElementById('auth-message');
+const logoutButton = document.getElementById('auth-logout');
+
+async function kynoidAuth(register) {
+  if (!authForm.reportValidity()) return;
+
+  const credentials = {
+    email: document.getElementById('auth-email').value.trim(),
+    password: document.getElementById('auth-password').value
+  };
+
+  try {
+    const { data, error } = register
+      ? await kynoidDB.auth.signUp(credentials)
+      : await kynoidDB.auth.signInWithPassword(credentials);
+
+    if (error) throw error;
+
+    authMessage.textContent = data.session
+      ? 'Accesso effettuato!'
+      : 'Controlla la tua email per confermare la registrazione.';
+
+    authForm.reset();
+  } catch (error) {
+    authMessage.textContent = error.message;
+  }
+}
+
+authForm.addEventListener('submit', function(e) {
+  e.preventDefault();
+  kynoidAuth(false);
+});
+
+document.getElementById('auth-register').onclick = () => kynoidAuth(true);
+
+logoutButton.onclick = async () => {
+  const { error } = await kynoidDB.auth.signOut();
+  authMessage.textContent = error
+    ? error.message
+    : 'Disconnessione effettuata.';
+};
+
+kynoidDB.auth.onAuthStateChange((event, session) => {
+  authForm.hidden = !!session;
+  logoutButton.hidden = !session;
+});
+</script>
+/body>
 </html>
