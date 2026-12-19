@@ -2,6 +2,46 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
+  <style>
+header {
+  padding: 14px 20px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+}
+
+header .logo {
+  width: 58px !important;
+  height: 58px !important;
+  border-radius: 50% !important;
+  flex-shrink: 0;
+  position: relative;
+}
+
+header .logo::after {
+  content: "KYNOID";
+  position: absolute;
+  left: 72px;
+  top: 5px;
+  font-size: 24px;
+  font-weight: 800;
+  color: #00baff;
+  letter-spacing: 1px;
+}
+
+header small {
+  display: block;
+  margin-left: 72px;
+  margin-top: -24px;
+  font-size: 11px !important;
+  white-space: nowrap;
+}
+
+header .badge {
+  display: none !important;
+}
+</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080f1c">
